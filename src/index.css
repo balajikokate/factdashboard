@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f7fa;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* AG Grid Custom Overrides */
+.ag-theme-alpine {
+  --ag-font-family: 'Inter', sans-serif;
+  --ag-header-background-color: #f8f9fa;
+  --ag-header-foreground-color: #1a2c3e;
+  --ag-row-hover-color: #f8f9fa;
+  --ag-selected-row-background-color: #e8f0fe;
+  --ag-border-color: #e9ecef;
+  --ag-header-height: 48px;
+  --ag-row-height: 48px;
+  --ag-cell-horizontal-padding: 12px;
+  --ag-cell-horizontal-border: none;
+}
+
+.ag-theme-alpine .ag-header-cell-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #495057;
+}
+
+.ag-theme-alpine .ag-cell {
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+}
+
+.ag-theme-alpine .ag-row:hover {
+  background-color: #f8f9fa;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.MuiPaper-root {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.MuiCard-root {
+  animation: slideInLeft 0.4s ease-out;
+  animation-fill-mode: both;
+}
+
+.MuiCard-root:nth-child(1) { animation-delay: 0.05s; }
+.MuiCard-root:nth-child(2) { animation-delay: 0.1s; }
+.MuiCard-root:nth-child(3) { animation-delay: 0.15s; }
+.MuiCard-root:nth-child(4) { animation-delay: 0.2s; }
+
+/* Hover Effects */
+.MuiCard-root:hover {
+  transform: translateY(-4px);
+  transition: transform 0.2s ease-in-out;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ag-theme-alpine {
+    --ag-header-height: 40px;
+    --ag-row-height: 40px;
+  }
+  
+  .MuiTypography-h4 {
+    font-size: 1.5rem;
+  }
+  
+  .MuiTypography-h6 {
+    font-size: 1.1rem;
+  }
+}
+
+/* Loading Animation */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Custom Chip Styles */
+.MuiChip-root {
+  font-weight: 500;
+}
+
+/* Chart Tooltip Customization */
+.recharts-tooltip-wrapper {
+  background-color: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+  padding: 8px 12px !important;
+}
+
+/* Smooth Transitions */
+* {
+  transition: all 0.2s ease-in-out;
+}
